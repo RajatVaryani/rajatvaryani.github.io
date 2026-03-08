@@ -1,7 +1,26 @@
 # Rajat Varyani
 
-Personal website.
+Personal website with blog.
 
-## Local Development
+## Development
 
-Open `index.html` in a browser.
+```bash
+npm run serve  # Start dev server with live reload
+npm run build  # Build to _site/
+```
+
+## Writing Posts
+
+Create markdown files in `posts/`:
+
+```markdown
+---
+layout: post.html
+title: Your Post Title
+date: 2026-03-08
+---
+
+Your content here in markdown.
+```
+
+Posts automatically appear on `/blog.html`.

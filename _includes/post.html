@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ title }} — Rajat Varyani</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+    <header>
+        <div class="header-accent" aria-hidden="true"></div>
+        <h1 class="fade-in">{{ title }}</h1>
+        <p class="subtitle fade-in"><time datetime="{{ date | date: '%Y-%m-%d' }}">{{ date | date: "%B %d, %Y" }}</time></p>
+        <nav class="contact-links fade-in" aria-label="Navigation">
+            <a href="/blog.html">← Blog</a>
+            <span class="nav-separator">·</span>
+            <a href="/index.html">Home</a>
+        </nav>
+    </header>
+
+    <main>
+        <article id="post-content" class="slide-up">
+            {{ content }}
+        </article>
+    </main>
+
+    <footer>
+        <p>&copy; 2026 Rajat Varyani</p>
+    </footer>
+
+    <script data-goatcounter="https://rajatvaryani.goatcounter.com/count"
+        async src="//gc.zgo.at/count.js"></script>
+    <script>
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, { threshold: 0.1 });
+
+        document.querySelectorAll('.slide-up, .fade-in').forEach(el => observer.observe(el));
+    </script>
+</body>
+</html>
