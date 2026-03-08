@@ -10,19 +10,32 @@
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
-    <header>
+    <nav class="site-nav fade-in" aria-label="Main navigation">
+        <a href="index.html" class="nav-name">RV</a>
+        <div class="nav-links">
+            <a href="experience.html">Experience</a>
+            <a href="blog.html">Blog</a>
+            <a href="Rajat%20Varyani.pdf" download class="nav-download">Resume ↓</a>
+            <a href="mailto:rajat.lsv@gmail.com?subject=Let's%20talk" class="nav-cta">Let's talk</a>
+        </div>
+    </nav>
+
+    <header class="hero">
         <div class="header-accent" aria-hidden="true"></div>
         <h1 class="fade-in">Rajat Varyani</h1>
         <p class="subtitle fade-in">Product Manager</p>
         <p class="header-location fade-in">Pune, India</p>
-        <nav class="contact-links fade-in" aria-label="Contact information">
-            <a href="mailto:rajat.lsv@gmail.com">rajat.lsv@gmail.com</a>
-            <span class="nav-separator">·</span>
-            <a href="blog.html">Blog</a>
-        </nav>
     </header>
 
     <main>
+        <section id="philosophy" class="slide-up">
+            <blockquote class="verse">
+                <p class="verse-sanskrit" lang="sa">कर्मण्येवाधिकारस्ते मा फलेषु कदाचन।<br>मा कर्मफलहेतुर्भूर्मा ते सङ्गोऽस्त्वकर्मणि॥</p>
+                <p class="verse-translation">You have the right to work only but never to its fruits. Let not the fruits of action be your motive, nor let your attachment be to inaction.</p>
+                <cite>— Bhagavad Gita, Chapter 2, Verse 47</cite>
+            </blockquote>
+        </section>
+
         <section id="tldr" class="slide-up">
             <h2><span class="section-number">⚡</span> Short on time? Read this.</h2>
             <div class="tldr-card">
@@ -46,120 +59,11 @@
                     </div>
                 </div>
                 <p class="tldr-context">Currently at Entain, owning onboarding &amp; activation across 5+ regulated markets. Former engineer at Thoughtworks. I speak product, data, and code.</p>
-                <a href="mailto:rajat.lsv@gmail.com?subject=Let's%20talk" class="cta-button">Let's talk →</a>
+                <div class="tldr-actions">
+                    <a href="mailto:rajat.lsv@gmail.com?subject=Let's%20talk" class="cta-button">Let's talk →</a>
+                    <a href="experience.html" class="cta-secondary">View full experience</a>
+                </div>
             </div>
-        </section>
-
-        <section id="summary" class="slide-up">
-            <h2><span class="section-number">01</span> Summary</h2>
-            <p>Product Manager with 9 years of experience across fintech, consumer applications, and iGaming. Proven track record of owning end-to-end product strategy and execution, delivering large-scale user growth, revenue impact, and funnel optimization.</p>
-        </section>
-
-        <section id="experience" class="slide-up">
-            <h2><span class="section-number">02</span> Experience</h2>
-
-            <article class="role">
-                <div class="role-header">
-                    <div>
-                        <h3>Entain</h3>
-                        <p class="role-title">Product Manager — Onboarding &amp; Activation</p>
-                    </div>
-                    <div class="role-meta">
-                        <span class="role-location">Pune</span>
-                        <span class="dates">Jan 2024 – Present</span>
-                    </div>
-                </div>
-                <ul>
-                    <li>Owned end-to-end activation for sportingbet, increasing registration completion from <strong>29% to 44%</strong> and post-registration deposit rates from <strong>50% to 82%</strong>, contributing a 4–5% uplift toward the annual 2025 Net Gaming Revenue target.</li>
-                    <li>Drove adoption of the event carousel feature, achieving approximately <strong>25% click-through rate</strong> and influencing 27 million bets and 44 million USD in handle within 90 days.</li>
-                    <li>Led proof-of-concept initiatives for advanced product analytics using tools such as Mixpanel, enabling deeper visibility into onboarding behavior and funnel performance.</li>
-                </ul>
-            </article>
-
-            <article class="role">
-                <div class="role-header">
-                    <div>
-                        <h3>amberstudent</h3>
-                        <p class="role-title">Product Manager</p>
-                    </div>
-                    <div class="role-meta">
-                        <span class="role-location">Pune</span>
-                        <span class="dates">May 2023 – Jan 2024</span>
-                    </div>
-                </div>
-                <ul>
-                    <li>Owned the 0-to-1 development and launch of the amberstudent consumer mobile app, translating user needs and business goals into a scalable product that achieved <strong>10,000+ downloads</strong> within three months.</li>
-                    <li>Led early growth initiatives across group bookings, referrals, and search, establishing repeatable acquisition channels and improving user engagement post-launch.</li>
-                </ul>
-            </article>
-
-            <article class="role">
-                <div class="role-header">
-                    <div>
-                        <h3>indiagold</h3>
-                        <p class="role-title">Product Manager</p>
-                    </div>
-                    <div class="role-meta">
-                        <span class="role-location">Remote</span>
-                        <span class="dates">Dec 2021 – May 2023</span>
-                    </div>
-                </div>
-                <ul>
-                    <li>Improved inside sales efficiency by <strong>2x</strong> by redesigning top-of-funnel lead generation for gold loan and locker products, increasing conversion rates and pipeline throughput.</li>
-                    <li>Owned end-to-end product management for the Digital Gold platform across Android and iOS, driving roadmap prioritization, execution, and cross-functional alignment.</li>
-                    <li>Reduced fraud incidents by <strong>67%</strong> through targeted in-app controls and risk checks, improving platform trust and operational efficiency.</li>
-                </ul>
-            </article>
-
-            <article class="role">
-                <div class="role-header">
-                    <div>
-                        <h3>Medly Pharmacy</h3>
-                        <p class="role-title">Associate Product Manager</p>
-                    </div>
-                    <div class="role-meta">
-                        <span class="role-location">Pune</span>
-                        <span class="dates">May 2020 – Dec 2021</span>
-                    </div>
-                </div>
-                <ul>
-                    <li>Led a cross-functional initiative to improve customer support for Tango (a B2B SaaS platform for US hospitals), reducing average resolution and first response times by 2 days.</li>
-                    <li>Developed the user management module for a B2B SaaS healthcare product, enabling secure onboarding, role-based access control, and simplified account administration for enterprise clients.</li>
-                </ul>
-            </article>
-
-            <article class="role">
-                <div class="role-header">
-                    <div>
-                        <h3>Thoughtworks</h3>
-                        <p class="role-title">Software Engineer</p>
-                    </div>
-                    <div class="role-meta">
-                        <span class="role-location">Bangalore</span>
-                        <span class="dates">Jan 2017 – May 2020</span>
-                    </div>
-                </div>
-                <ul>
-                    <li>Designed and implemented a custom rate-limiting algorithm that reduced account takeover incidents by <strong>75%</strong> and significantly strengthened platform security.</li>
-                    <li>Built and maintained backend services, managed production rollouts, and participated in on-call rotations to ensure high system reliability and rapid incident response.</li>
-                </ul>
-            </article>
-        </section>
-
-        <section id="education" class="slide-up">
-            <h2><span class="section-number">03</span> Education</h2>
-            <article class="role">
-                <div class="role-header">
-                    <div>
-                        <h3>Walchand College of Engineering</h3>
-                        <p class="role-title">B.Tech Information Technology</p>
-                    </div>
-                    <div class="role-meta">
-                        <span class="role-location">Sangli</span>
-                        <span class="dates">2013 – 2017</span>
-                    </div>
-                </div>
-            </article>
         </section>
     </main>
 
@@ -170,15 +74,11 @@
     <script data-goatcounter="https://rajatvaryani.goatcounter.com/count"
         async src="//gc.zgo.at/count.js"></script>
     <script>
-        // Intersection Observer for scroll animations
         const observer = new IntersectionObserver((entries) => {
             entries.forEach(entry => {
-                if (entry.isIntersecting) {
-                    entry.target.classList.add('visible');
-                }
+                if (entry.isIntersecting) entry.target.classList.add('visible');
             });
         }, { threshold: 0.1 });
-
         document.querySelectorAll('.slide-up, .fade-in').forEach(el => observer.observe(el));
     </script>
 </body>

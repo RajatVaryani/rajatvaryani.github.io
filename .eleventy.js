@@ -1,5 +1,6 @@
 module.exports = function(eleventyConfig) {
   eleventyConfig.addPassthroughCopy("style.css");
+  eleventyConfig.addPassthroughCopy("*.pdf");
   eleventyConfig.ignores.add("README.md");
   
   eleventyConfig.addCollection("posts", function(collectionApi) {
