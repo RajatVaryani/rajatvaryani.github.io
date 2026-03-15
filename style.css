@@ -1,13 +1,15 @@
 :root {
-    --accent: #4f46e5;
-    --accent-light: #818cf8;
-    --text: #1e1e2e;
-    --text-secondary: #585868;
-    --text-muted: #8888a0;
-    --bg: #fafafa;
+    --accent: #2d4a7a;
+    --accent-light: #4a6fa5;
+    --accent-warm: #8b2e3b;
+    --accent-soft: rgba(45, 74, 122, 0.08);
+    --text: #1e2433;
+    --text-secondary: #4a5060;
+    --text-muted: #8890a0;
+    --bg: #f8f6f2;
     --card-bg: #ffffff;
-    --border: #e8e8ee;
-    --border-hover: #d0d0dd;
+    --border: #e0ddd6;
+    --border-hover: #ccc8be;
 }
 
 * {
@@ -29,6 +31,22 @@ body {
     margin: 0 auto;
     padding: 0 2rem 3rem;
     -webkit-font-smoothing: antialiased;
+    position: relative;
+}
+
+/* ---- Ajrakh Pattern Decoration ---- */
+
+.ajrakh-bg {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    background: url('ajrakh.svg') repeat;
+    background-size: 120px 120px;
+    opacity: 0.03;
+    pointer-events: none;
+    z-index: -1;
 }
 
 /* ---- Site Nav ---- */
@@ -84,7 +102,7 @@ body {
 .nav-links .nav-cta:hover {
     color: var(--accent);
     border-color: var(--accent);
-    background: rgba(79, 70, 229, 0.04);
+    background: var(--accent-soft);
 }
 
 /* ---- Hero Header (index) ---- */
@@ -167,7 +185,7 @@ h2 {
     font-size: 0.72rem;
     font-weight: 600;
     color: var(--accent);
-    background: rgba(79, 70, 229, 0.08);
+    background: var(--accent-soft);
     padding: 0.15rem 0.5rem;
     border-radius: 4px;
     letter-spacing: 0.02em;
@@ -177,43 +195,6 @@ section {
     margin-bottom: 3rem;
 }
 
-/* ---- Verse / Philosophy ---- */
-
-.verse {
-    text-align: center;
-    padding: 1.5rem 1rem;
-    border: none;
-    margin: 0;
-}
-
-.verse-sanskrit {
-    font-size: 1.15rem;
-    line-height: 1.9;
-    color: var(--text);
-    font-weight: 500;
-    margin-bottom: 1rem;
-}
-
-.verse-translation {
-    font-size: 0.95rem;
-    font-style: italic;
-    color: var(--text-secondary);
-    line-height: 1.7;
-    max-width: 540px;
-    margin: 0 auto 0.75rem;
-}
-
-.verse cite {
-    font-size: 0.78rem;
-    color: var(--text-muted);
-    font-style: normal;
-    letter-spacing: 0.03em;
-}
-
-#philosophy {
-    margin-bottom: 2rem;
-}
-
 /* ---- TLDR Card ---- */
 
 .tldr-card {
@@ -221,7 +202,7 @@ section {
     border: 1px solid var(--border);
     border-radius: 16px;
     padding: 2rem 2rem 1.75rem;
-    box-shadow: 0 4px 24px rgba(79, 70, 229, 0.06);
+    box-shadow: 0 4px 24px rgba(45, 74, 122, 0.06);
 }
 
 .tldr-lead {
@@ -287,12 +268,12 @@ section {
     padding: 0.7rem 1.75rem;
     border-radius: 100px;
     transition: all 0.3s ease;
-    box-shadow: 0 2px 12px rgba(79, 70, 229, 0.25);
+    box-shadow: 0 2px 12px rgba(45, 74, 122, 0.25);
 }
 
 .cta-button:hover {
     transform: translateY(-2px);
-    box-shadow: 0 6px 20px rgba(79, 70, 229, 0.35);
+    box-shadow: 0 6px 20px rgba(45, 74, 122, 0.35);
 }
 
 .cta-button:active {
@@ -311,97 +292,6 @@ section {
 .cta-secondary:hover {
     color: var(--accent);
     border-color: var(--accent);
-}
-
-/* ---- Snapshot Grid ---- */
-
-.snapshot-grid {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 1rem;
-}
-
-.snapshot-card {
-    background: var(--card-bg);
-    border: 1px solid var(--border);
-    border-radius: 12px;
-    padding: 1.25rem;
-    transition: all 0.3s ease;
-}
-
-.snapshot-card:hover {
-    border-color: var(--border-hover);
-    box-shadow: 0 2px 12px rgba(0, 0, 0, 0.04);
-    transform: translateY(-2px);
-}
-
-.snapshot-icon {
-    font-size: 1.4rem;
-    display: block;
-    margin-bottom: 0.6rem;
-}
-
-.snapshot-card h3 {
-    font-size: 0.9rem;
-    font-weight: 600;
-    color: var(--text);
-    margin-bottom: 0.35rem;
-}
-
-.snapshot-card p {
-    font-size: 0.84rem;
-    color: var(--text-secondary);
-    line-height: 1.55;
-}
-
-/* ---- Timeline ---- */
-
-.timeline {
-    display: flex;
-    flex-direction: column;
-    gap: 0;
-}
-
-.timeline-item {
-    display: grid;
-    grid-template-columns: 3.5rem 1fr 1fr;
-    gap: 1rem;
-    align-items: baseline;
-    padding: 0.85rem 1rem;
-    border-radius: 10px;
-    text-decoration: none;
-    transition: all 0.25s ease;
-    border: 1px solid transparent;
-}
-
-.timeline-item:hover {
-    background: var(--card-bg);
-    border-color: var(--border);
-    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.03);
-}
-
-.timeline-year {
-    font-size: 0.82rem;
-    font-weight: 600;
-    color: var(--accent);
-    font-variant-numeric: tabular-nums;
-}
-
-.timeline-company {
-    font-size: 0.95rem;
-    font-weight: 600;
-    color: var(--text);
-}
-
-.timeline-role {
-    font-size: 0.85rem;
-    color: var(--text-muted);
-    text-align: right;
-}
-
-.section-cta {
-    margin-top: 1rem;
-    padding-left: 1rem;
 }
 
 /* ---- Role Cards ---- */
@@ -547,7 +437,7 @@ footer {
 /* ---- Selection ---- */
 
 ::selection {
-    background: rgba(79, 70, 229, 0.15);
+    background: rgba(45, 74, 122, 0.15);
     color: var(--text);
 }
 
@@ -593,6 +483,11 @@ footer {
         padding: 0 1rem 1.5rem;
     }
 
+    .ajrakh-bg {
+        background-size: 90px 90px;
+        opacity: 0.02;
+    }
+
     .hero h1 {
         font-size: 2rem;
     }
@@ -601,25 +496,12 @@ footer {
         font-size: 1.8rem;
     }
 
-    .snapshot-grid {
-        grid-template-columns: 1fr;
-    }
-
     .tldr-stats {
         grid-template-columns: repeat(2, 1fr);
     }
 
     .tldr-card {
         padding: 1.5rem 1.25rem;
-    }
-
-    .timeline-item {
-        grid-template-columns: 3rem 1fr;
-        padding: 0.75rem 0.75rem;
-    }
-
-    .timeline-role {
-        display: none;
     }
 
     .role {
