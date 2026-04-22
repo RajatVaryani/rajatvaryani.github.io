@@ -4,44 +4,54 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>{{ title }} — Rajat Varyani</title>
+    <meta name="description" content="{{ title }} — by Rajat Varyani">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Literata:opsz,wght@7..72,400;7..72,500&family=Source+Sans+3:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml">
     <link rel="stylesheet" href="/style.css">
 </head>
 <body>
-    <header>
-        <div class="header-accent" aria-hidden="true"></div>
-        <h1 class="fade-in">{{ title }}</h1>
-        <p class="subtitle fade-in"><time datetime="{{ date | date: '%Y-%m-%d' }}">{{ date | date: "%B %d, %Y" }}</time></p>
-        <nav class="contact-links fade-in" aria-label="Navigation">
-            <a href="/blog.html">← Blog</a>
-            <span class="nav-separator">·</span>
+    <a href="#main" class="skip-link">Skip to content</a>
+
+    <nav class="site-nav fade-in" aria-label="Main navigation">
+        <a href="/index.html" class="nav-name">RV</a>
+        <div class="nav-links">
             <a href="/index.html">Home</a>
-        </nav>
+            <a href="/experience.html">Experience</a>
+            <a href="/blog.html" class="active">Blog</a>
+            <a href="/Rajat%20Varyani.pdf" download>Resume ↓</a>
+            <a href="mailto:rajat.lsv@gmail.com?subject=Let's%20talk" class="nav-cta">Let's talk</a>
+        </div>
+    </nav>
+
+    <header class="page-header slide-up">
+        <h1 class="page-title">{{ title }}</h1>
+        <p class="page-subtitle"><time datetime="{{ date | date: '%Y-%m-%d' }}">{{ date | date: "%B %d, %Y" }}</time></p>
     </header>
 
-    <main>
-        <article id="post-content" class="slide-up">
+    <main id="main">
+        <article class="post-content slide-up">
             {{ content }}
         </article>
+
+        <section class="page-cta slide-up">
+            <a href="/blog.html" class="cta-secondary">← Back to blog</a>
+        </section>
     </main>
 
     <footer>
-        <p>&copy; 2026 Rajat Varyani</p>
+        <p>&copy; <script>document.write(new Date().getFullYear())</script> Rajat Varyani</p>
     </footer>
 
     <script data-goatcounter="https://rajatvaryani.goatcounter.com/count"
-        async src="//gc.zgo.at/count.js"></script>
+        async src="https://gc.zgo.at/count.js"></script>
     <script>
         const observer = new IntersectionObserver((entries) => {
             entries.forEach(entry => {
-                if (entry.isIntersecting) {
-                    entry.target.classList.add('visible');
-                }
+                if (entry.isIntersecting) entry.target.classList.add('visible');
             });
         }, { threshold: 0.1 });
-
         document.querySelectorAll('.slide-up, .fade-in').forEach(el => observer.observe(el));
     </script>
 </body>
