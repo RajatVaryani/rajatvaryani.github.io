@@ -1,0 +1,385 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Rajat Varyani · Resume</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,400;6..72,500&family=Inter:wght@400;500;600&display=swap');
+
+  @page {
+    size: A4;
+    margin: 11mm 13mm 11mm 13mm;
+    background: #f5f4ed;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --parchment: #f5f4ed;
+    --ivory:     #faf9f5;
+    --sand:      #e8e6dc;
+    --border:    #e8e6dc;
+    --border-soft: #e5e3d8;
+    --near-black: #141413;
+    --dark-warm: #3d3d3a;
+    --olive:     #5e5d59;
+    --stone:     #87867f;
+    --brand:     #1B365D;
+    --brand-tint: #EEF2F7;
+
+    --serif: "Newsreader", "Source Serif 4", "Charter", Georgia, serif;
+    --sans:  "Inter", -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif;
+  }
+
+  html, body { background: var(--parchment); }
+
+  body {
+    color: var(--near-black);
+    font-family: var(--serif);
+    font-size: 9.4pt;
+    line-height: 1.42;
+  }
+
+  a { color: var(--brand); text-decoration: none; }
+
+  .header {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    margin-bottom: 3mm;
+    border-left: 2.5pt solid var(--brand);
+    border-radius: 1.5pt;
+    padding-left: 8pt;
+  }
+  .name {
+    font-family: var(--serif);
+    font-size: 26pt;
+    font-weight: 500;
+    letter-spacing: -0.2pt;
+    color: var(--near-black);
+    line-height: 1;
+  }
+  .contact {
+    text-align: right;
+    font-size: 9pt;
+    color: var(--stone);
+    line-height: 1.5;
+  }
+  .contact .role { color: var(--brand); font-size: 10.5pt; font-weight: 500; }
+  .contact .sep { color: var(--border); margin: 0 0.4em; }
+  .contact a { color: var(--dark-warm); }
+  .contact .loc { color: var(--olive); font-weight: 500; }
+
+  .metrics { display: flex; gap: 7mm; margin-bottom: 3mm; }
+  .metric {
+    flex: 1; padding: 1mm 0;
+    display: flex; align-items: baseline; gap: 2mm;
+  }
+  .metric-value {
+    font-family: var(--serif);
+    font-size: 14pt; font-weight: 500;
+    color: var(--brand); line-height: 1;
+    font-variant-numeric: tabular-nums;
+  }
+  .metric-value .unit { font-size: 10.5pt; margin-left: 0.5mm; }
+  .metric-label { font-size: 8.8pt; color: var(--olive); line-height: 1.2; }
+
+  .section-title {
+    font-family: var(--serif);
+    font-size: 13pt; font-weight: 500;
+    color: var(--near-black);
+    border-left: 2.5pt solid var(--brand);
+    border-radius: 1.5pt;
+    padding: 0 0 0 8pt;
+    margin: 5mm 0 2mm 0;
+    display: flex; align-items: baseline; gap: 2.5mm;
+  }
+  .section-title .sub {
+    margin-left: auto;
+    font-family: var(--sans);
+    font-weight: 400; font-size: 9pt;
+    color: var(--stone);
+  }
+  section:first-of-type .section-title { margin-top: 0; }
+
+  .summary { font-size: 9.4pt; line-height: 1.48; color: var(--near-black); }
+  .summary .hl { color: var(--brand); }
+
+  .timeline { display: flex; gap: 7mm; margin-bottom: 2.5mm; }
+  .tl-step { flex: 1; padding: 0.8mm 0; }
+  .tl-top { display: flex; align-items: baseline; gap: 2mm; margin-bottom: 0.6mm; }
+  .tl-year { font-family: var(--serif); font-size: 11pt; font-weight: 500; color: var(--brand); line-height: 1; }
+  .tl-head { font-size: 11pt; font-weight: 500; color: var(--near-black); }
+  .tl-body { font-size: 8.8pt; color: var(--olive); line-height: 1.45; }
+
+  .project {
+    padding: 1.6mm 0;
+    border-top: 0.4pt solid var(--border-soft);
+    break-inside: avoid;
+  }
+  .project:first-of-type { border-top: 0.4pt solid var(--border); padding-top: 1.6mm; }
+  .proj-head { display: flex; align-items: baseline; gap: 2mm; margin-bottom: 0.9mm; }
+  .proj-name { font-family: var(--serif); font-size: 11pt; font-weight: 500; color: var(--near-black); }
+  .proj-kind { font-size: 11pt; color: var(--olive); }
+  .proj-role {
+    font-size: 8.4pt; color: var(--brand); font-weight: 600;
+    margin-left: auto; background: #EEF2F7;
+    padding: 0.4mm 1.6mm; border-radius: 2pt;
+    letter-spacing: 0.3pt; text-transform: uppercase;
+  }
+  .proj-lines { display: table; width: 100%; }
+  .proj-row { display: table-row; }
+  .proj-label {
+    display: table-cell; width: 16mm;
+    font-size: 8.5pt; color: var(--brand);
+    font-weight: 600; letter-spacing: 0.4pt;
+    text-transform: uppercase;
+    padding: 0.4mm 0; vertical-align: top;
+  }
+  .proj-text {
+    display: table-cell; font-size: 9.2pt;
+    color: var(--near-black); line-height: 1.45;
+    padding: 0 0 0.4mm 1mm;
+  }
+  .proj-text .hl { color: var(--brand); }
+
+  .page-break { break-before: page; }
+
+  .skill-row {
+    display: flex; gap: 3mm; padding: 1.8mm 0;
+    border-bottom: 0.3pt dotted var(--border);
+    align-items: baseline;
+  }
+  .skill-row:last-of-type { border-bottom: none; }
+  .skill-label {
+    font-size: 8.6pt; font-weight: 600;
+    color: var(--brand); letter-spacing: 0.5pt;
+    text-transform: uppercase;
+    width: 32mm; flex-shrink: 0; line-height: 1.35;
+  }
+  .skill-body { font-size: 9.2pt; color: var(--near-black); line-height: 1.45; flex: 1; }
+  .skill-body .em-brand { color: var(--brand); }
+
+  .edu-row {
+    display: flex; justify-content: space-between;
+    align-items: baseline; padding: 1.8mm 0;
+  }
+  .edu-row .school { font-family: var(--serif); font-weight: 500; font-size: 11pt; }
+  .edu-row .major { color: var(--olive); font-size: 9.4pt; }
+  .edu-row .date { color: var(--stone); font-variant-numeric: tabular-nums; font-size: 9pt; }
+</style>
+</head>
+<body>
+
+<!-- ═══════════ PAGE 1 ═══════════ -->
+
+<div class="header">
+  <div>
+    <div class="name">Rajat Varyani</div>
+  </div>
+  <div class="contact">
+    <span class="role">Product Manager — Onboarding &amp; Activation</span>
+    <br>
+    <a href="https://rajatvaryani.com">rajatvaryani.com</a>
+    <span class="sep">·</span>
+    <a href="mailto:rajat.lsv@gmail.com">rajat.lsv@gmail.com</a>
+    <span class="sep">·</span>
+    <span class="loc">Pune, India</span>
+  </div>
+</div>
+
+<div class="metrics">
+  <div class="metric"><span class="metric-value">29→44<span class="unit">%</span></span><span class="metric-label">Registration completion</span></div>
+  <div class="metric"><span class="metric-value">67<span class="unit">%</span></span><span class="metric-label">Fraud reduction</span></div>
+  <div class="metric"><span class="metric-value">2<span class="unit">×</span></span><span class="metric-label">Sales efficiency</span></div>
+  <div class="metric"><span class="metric-value">0→1</span><span class="metric-label">App launches</span></div>
+</div>
+
+<section>
+  <div class="section-title">Summary</div>
+  <div class="summary">
+    Product manager with <span class="hl">9 years</span> across engineering and product, currently owning onboarding and activation for sportingbet across <span class="hl">5+ regulated markets</span> in the Americas and Southern Europe. Former software engineer at Thoughtworks. Core depth in conversion optimization, identity verification, funnel analytics, and regulated product delivery. I speak product, data, and code.
+  </div>
+</section>
+
+<section>
+  <div class="section-title">Experience<span class="sub">2017 — Present · 5 companies, 3 industries</span></div>
+
+  <div class="timeline">
+    <div class="tl-step">
+      <div class="tl-top"><div class="tl-year">2017</div><div class="tl-head">Engineer</div></div>
+      <div class="tl-body">Built backend systems and security infrastructure at Thoughtworks across multiple client engagements.</div>
+    </div>
+    <div class="tl-step">
+      <div class="tl-top"><div class="tl-year">2020</div><div class="tl-head">Product transition</div></div>
+      <div class="tl-body">Moved into product at Medly, then owned full P&amp;L products at indiagold and amberstudent.</div>
+    </div>
+    <div class="tl-step">
+      <div class="tl-top"><div class="tl-year">2024</div><div class="tl-head">Regulated scale</div></div>
+      <div class="tl-body">Joined Entain to own onboarding across regulated iGaming markets with millions of monthly users.</div>
+    </div>
+  </div>
+
+  <div class="project">
+    <div class="proj-head">
+      <span class="proj-name">sportingbet Activation</span>
+      <span class="proj-kind">· Onboarding &amp; Conversion</span>
+      <span class="proj-role">Product Owner</span>
+    </div>
+    <div class="proj-lines">
+      <div class="proj-row">
+        <div class="proj-label">Role</div>
+        <div class="proj-text">Owned end-to-end activation for sportingbet Brazil — registration, KYC, first deposit, and first bet. Worked across engineering, design, compliance, and commercial teams.</div>
+      </div>
+      <div class="proj-row">
+        <div class="proj-label">Actions</div>
+        <div class="proj-text">Diagnosed funnel drop-offs using Mixpanel and Jumio data. Redesigned registration flow, optimized identity verification workflows, and introduced event carousel for post-registration engagement.</div>
+      </div>
+      <div class="proj-row">
+        <div class="proj-label">Impact</div>
+        <div class="proj-text">Registration completion <span class="hl">29% → 44%</span>. Post-registration deposit rate <span class="hl">50% → 82%</span>. Event carousel achieved 25% CTR, influencing 27M bets and $44M handle in 90 days. Contributed 4–5% uplift toward annual NGR target.</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="project">
+    <div class="proj-head">
+      <span class="proj-name">amberstudent Mobile App</span>
+      <span class="proj-kind">· 0-to-1 Launch</span>
+      <span class="proj-role">Product Manager</span>
+    </div>
+    <div class="proj-lines">
+      <div class="proj-row">
+        <div class="proj-label">Role</div>
+        <div class="proj-text">Owned the 0-to-1 development and launch of the consumer mobile app for a student housing marketplace. Translated user needs and business goals into a scalable product.</div>
+      </div>
+      <div class="proj-row">
+        <div class="proj-label">Actions</div>
+        <div class="proj-text">Defined MVP scope, ran user research with international students, prioritized features across group bookings, referrals, and search. Coordinated cross-functional delivery across engineering and design.</div>
+      </div>
+      <div class="proj-row">
+        <div class="proj-label">Impact</div>
+        <div class="proj-text">Achieved <span class="hl">10,000+ downloads</span> within three months of launch. Established repeatable acquisition channels through group bookings and referral programs.</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="project">
+    <div class="proj-head">
+      <span class="proj-name">indiagold Digital Platform</span>
+      <span class="proj-kind">· Fintech Growth &amp; Risk</span>
+      <span class="proj-role">Product Manager</span>
+    </div>
+    <div class="proj-lines">
+      <div class="proj-row">
+        <div class="proj-label">Role</div>
+        <div class="proj-text">Owned end-to-end product management for the Digital Gold platform across Android and iOS, plus inside sales tooling for gold loan and locker products.</div>
+      </div>
+      <div class="proj-row">
+        <div class="proj-label">Actions</div>
+        <div class="proj-text">Redesigned top-of-funnel lead generation. Built targeted in-app fraud controls and risk checks. Drove roadmap prioritization and cross-functional alignment across engineering, ops, and risk.</div>
+      </div>
+      <div class="proj-row">
+        <div class="proj-label">Impact</div>
+        <div class="proj-text">Inside sales efficiency improved by <span class="hl">2×</span>. Fraud incidents reduced by <span class="hl">67%</span> through targeted controls, improving platform trust and operational efficiency.</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="project">
+    <div class="proj-head">
+      <span class="proj-name">Medly / Tango</span>
+      <span class="proj-kind">· B2B SaaS Healthcare</span>
+      <span class="proj-role">Associate PM</span>
+    </div>
+    <div class="proj-lines">
+      <div class="proj-row">
+        <div class="proj-label">Role</div>
+        <div class="proj-text">Led product for customer support improvements on Tango (B2B SaaS for US hospitals) and built the user management module for enterprise onboarding.</div>
+      </div>
+      <div class="proj-row">
+        <div class="proj-label">Actions</div>
+        <div class="proj-text">Ran cross-functional initiative to reduce support resolution times. Designed role-based access control and account administration for enterprise clients.</div>
+      </div>
+      <div class="proj-row">
+        <div class="proj-label">Impact</div>
+        <div class="proj-text">Reduced average resolution and first response times by <span class="hl">2 days</span>. Enabled secure onboarding and simplified account administration for enterprise hospital clients.</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="project">
+    <div class="proj-head">
+      <span class="proj-name">Thoughtworks</span>
+      <span class="proj-kind">· Platform Security</span>
+      <span class="proj-role">Software Engineer</span>
+    </div>
+    <div class="proj-lines">
+      <div class="proj-row">
+        <div class="proj-label">Role</div>
+        <div class="proj-text">Software engineer across multiple client engagements. Built backend services, managed production rollouts, and participated in on-call rotations.</div>
+      </div>
+      <div class="proj-row">
+        <div class="proj-label">Actions</div>
+        <div class="proj-text">Designed and implemented a custom rate-limiting algorithm to combat account takeover attacks. Maintained high system reliability through production monitoring and rapid incident response.</div>
+      </div>
+      <div class="proj-row">
+        <div class="proj-label">Impact</div>
+        <div class="proj-text">Account takeover incidents reduced by <span class="hl">75%</span>. Strengthened platform security posture across client systems.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ═══════════ PAGE 2 ═══════════ -->
+
+<section class="page-break">
+  <div class="section-title">Core Skills</div>
+  <div class="skill-row">
+    <div class="skill-label">Conversion</div>
+    <div class="skill-body">End-to-end <span class="em-brand">funnel optimization</span> — registration, KYC, activation, first transaction. Diagnose drop-offs, design experiments, ship improvements.</div>
+  </div>
+  <div class="skill-row">
+    <div class="skill-label">Regulated Product</div>
+    <div class="skill-body">Delivery in <span class="em-brand">regulated markets</span> (Brazil, Canada, Spain, Greece, France). KYC/AML, age verification, responsible gaming, LGPD/GDPR compliance.</div>
+  </div>
+  <div class="skill-row">
+    <div class="skill-label">Data &amp; Analytics</div>
+    <div class="skill-body">Product analytics with <span class="em-brand">Mixpanel, Amplitude, SQL</span>. Built custom analytics dashboards. Comfortable with raw data, cohort analysis, and statistical reasoning.</div>
+  </div>
+  <div class="skill-row">
+    <div class="skill-label">Technical Depth</div>
+    <div class="skill-body">Former engineer — reads and writes code. <span class="em-brand">Backend systems, APIs, databases</span>. Can prototype, debug, and have informed architecture conversations.</div>
+  </div>
+  <div class="skill-row">
+    <div class="skill-label">Cross-Functional</div>
+    <div class="skill-body">Works across engineering, design, compliance, commercial, and <span class="em-brand">senior leadership</span>. Translates between technical and business contexts fluently.</div>
+  </div>
+</section>
+
+<section>
+  <div class="section-title">Markets &amp; Brands</div>
+  <div class="skill-row">
+    <div class="skill-label">ASE Region</div>
+    <div class="skill-body">Americas and Southern Europe — <span class="em-brand">Brazil</span> (sportingbet), <span class="em-brand">Canada</span> (Sports Interaction), <span class="em-brand">Spain</span> (bwin), Greece, France. Each market has distinct regulatory, cultural, and technical requirements.</div>
+  </div>
+  <div class="skill-row">
+    <div class="skill-label">Identity &amp; KYC</div>
+    <div class="skill-body">Jumio integration across document verification, selfie matching, CPF validation, and self-authentication. Designed migration from two-step to <span class="em-brand">combined verification workflow</span>.</div>
+  </div>
+</section>
+
+<section style="break-inside: avoid;">
+  <div class="section-title">Education</div>
+  <div class="edu-row">
+    <div>
+      <span class="school">Walchand College of Engineering</span>
+      <span class="major"> · B.Tech Information Technology · Chose industry over grad school.</span>
+    </div>
+    <div class="date">2013 – 2017</div>
+  </div>
+</section>
+
+</body>
+</html>
