@@ -258,6 +258,14 @@ section {
 
 /* ---- TLDR Card ---- */
 
+.intro-paragraph {
+    font-family: 'Literata', Georgia, serif;
+    font-size: 1.12rem;
+    font-weight: 400;
+    color: var(--text-secondary);
+    line-height: 1.75;
+}
+
 .tldr-card {
     background: var(--card-bg);
     border: 1px solid var(--border);
