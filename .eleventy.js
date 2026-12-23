@@ -1,6 +1,7 @@
 module.exports = function (eleventyConfig) {
   eleventyConfig.addPassthroughCopy("style.css");
   eleventyConfig.addPassthroughCopy("theme.js");
+  eleventyConfig.addPassthroughCopy("delight.js");
   eleventyConfig.addPassthroughCopy("favicon.svg");
   eleventyConfig.addPassthroughCopy("*.pdf");
   eleventyConfig.ignores.add("README.md");

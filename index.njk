@@ -7,10 +7,7 @@ permalink: /
 {%- endset -%}
 
 <header class="site-header">
-  <div>
-    <h1>{{ site.title }}</h1>
-    <p class="muted">Updated <time datetime="{{ site.updated | isoDate }}">{{ site.updated | readableDate }}</time></p>
-  </div>
+  <h1 class="name">{{ site.title }}<svg class="lotus" width="18" height="18" viewBox="2 4 28 25" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path pathLength="1" d="M16.1 23.4C11.6 19.6 11.8 12.3 16.2 7.6c4.1 4.6 4.3 12-.2 15.8"/><path pathLength="1" d="M15 23.7C9.9 23.3 7 19.2 7.8 13.6c3.3.9 5.4 3.1 6.5 6"/><path pathLength="1" d="M17.1 23.8c5.1-.5 7.8-4.7 6.9-10.2-3.2 1-5.2 3.2-6.2 6.1"/><path pathLength="1" d="M14.4 24.3c-5.2.9-9.4-.9-10.9-4.6 3.2-.9 6.1-.1 8.2 1.6"/><path pathLength="1" d="M17.6 24.3c5.3.8 9.3-1 10.8-4.7-3.1-.8-6-.1-8.1 1.7"/><path pathLength="1" class="lotus-water" d="M8 27.3c3.4-.5 9.4.4 16.3-.2"/></svg></h1>
   {% include "icons.njk" %}
 </header>
 

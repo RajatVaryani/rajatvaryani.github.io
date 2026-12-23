@@ -57,6 +57,22 @@ main.wrap { flex: 1; padding-top: 3.5rem; }
 /* ---- Home ---- */
 
 .site-header { display: flex; justify-content: space-between; align-items: flex-start; gap: 1rem; }
+
+/* Easter egg: a hand-drawn lotus draws itself beside the name on hover or tap. */
+.name { display: inline-flex; align-items: center; gap: 0.4rem; cursor: default; -webkit-tap-highlight-color: transparent; }
+.lotus { color: var(--muted); overflow: visible; }
+.lotus path { stroke-dasharray: 1; stroke-dashoffset: 1; transition: stroke-dashoffset 0.45s ease-in; }
+.lotus-water { stroke-opacity: 0.6; }
+/* Undraw instantly-ish in reverse order; draw centre petal first, outward, then water. */
+.lotus path:nth-child(1) { transition-delay: 0.2s; }
+.lotus path:nth-child(2), .lotus path:nth-child(3) { transition-delay: 0.1s; }
+.name:hover .lotus path, .name.bloom .lotus path { stroke-dashoffset: 0; transition-timing-function: ease-out; transition-duration: 0.7s; }
+.name:hover .lotus path:nth-child(1), .name.bloom .lotus path:nth-child(1) { transition-delay: 0s; }
+.name:hover .lotus path:nth-child(2), .name.bloom .lotus path:nth-child(2),
+.name:hover .lotus path:nth-child(3), .name.bloom .lotus path:nth-child(3) { transition-delay: 0.25s; }
+.name:hover .lotus path:nth-child(4), .name.bloom .lotus path:nth-child(4),
+.name:hover .lotus path:nth-child(5), .name.bloom .lotus path:nth-child(5) { transition-delay: 0.5s; }
+.name:hover .lotus path:nth-child(6), .name.bloom .lotus path:nth-child(6) { transition-delay: 0.8s; }
 .icons { display: flex; gap: 0.15rem; margin: -0.35rem -0.5rem 0 0; }
 .icon {
   display: grid; place-items: center; width: 2rem; height: 2rem;

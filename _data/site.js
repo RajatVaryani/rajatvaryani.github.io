@@ -7,5 +7,4 @@ module.exports = {
   x: "https://x.com/RajatVaryani",
   linkedin: "https://www.linkedin.com/in/rajatvaryani/",
   resume: "/rajat-varyani-resume.pdf",
-  updated: new Date(),
 };
