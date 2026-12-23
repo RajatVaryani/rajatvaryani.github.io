@@ -1,10 +1,4 @@
 (function () {
-  // Tap the name on touch screens to draw the lotus (hover handles it on desktop).
-  var name = document.querySelector(".name");
-  if (name) {
-    name.addEventListener("click", function () { name.classList.toggle("bloom"); });
-  }
-
   // A note for anyone who opens the console.
   var dark = document.documentElement.dataset.theme !== "light";
   var fg = dark ? "#ededed" : "#111";
