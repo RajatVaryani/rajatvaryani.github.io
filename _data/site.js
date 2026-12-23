@@ -6,6 +6,6 @@ module.exports = {
   // Profile URLs for the header icons. An icon is hidden while its URL is empty.
   x: "https://x.com/RajatVaryani",
   linkedin: "https://www.linkedin.com/in/rajatvaryani/",
-  resume: "/Rajat%20Varyani.pdf",
+  resume: "/rajat-varyani-resume.pdf",
   updated: new Date(),
 };

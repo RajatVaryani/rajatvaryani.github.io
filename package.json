@@ -1,8 +1,8 @@
 {
   "name": "rajatvaryani",
+  "private": true,
+  "description": "Personal website and writing.",
   "version": "1.0.0",
-  "description": "Personal website.",
-  "main": "index.js",
   "scripts": {
     "build": "eleventy",
     "serve": "eleventy --serve"
@@ -11,14 +11,6 @@
     "type": "git",
     "url": "git+https://github.com/RajatVaryani/rajatvaryani.github.io.git"
   },
-  "keywords": [],
-  "author": "",
-  "license": "ISC",
-  "type": "commonjs",
-  "bugs": {
-    "url": "https://github.com/RajatVaryani/rajatvaryani.github.io/issues"
-  },
-  "homepage": "https://github.com/RajatVaryani/rajatvaryani.github.io#readme",
   "devDependencies": {
     "@11ty/eleventy": "^3.1.2"
   }
