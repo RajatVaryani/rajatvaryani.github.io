@@ -1,0 +1,8 @@
+{#- Reference-style row text: "Name, title" inline on desktop; title on its own line on mobile.
+    Expects `name`, `sub`; optional `chev` markup, shown after the name on mobile and after the title on desktop. -#}
+<span class="row-text">
+  <span class="row-title">{{ name }}</span>
+  {%- if chev %}<span class="chev-m">{{ chev | safe }}</span>{% endif %}
+  {%- if sub %}<span class="row-sub-inline">, {{ sub }}</span><span class="row-sub-block">{{ sub }}</span>{% endif %}
+</span>
+{%- if chev %}<span class="chev-d">{{ chev | safe }}</span>{% endif %}

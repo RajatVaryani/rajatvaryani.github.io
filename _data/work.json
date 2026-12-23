@@ -1,7 +1,52 @@
 [
-  { "name": "Entain", "role": "Onboarding & activation, Americas & Southern Europe", "year": "’24" },
-  { "name": "amberstudent", "role": "Product, 0 to 1 consumer app", "year": "’23" },
-  { "name": "indiagold", "role": "Product, digital gold & lending", "year": "’21" },
-  { "name": "Medly Pharmacy", "role": "Associate product, B2B healthcare SaaS", "year": "’20" },
-  { "name": "Thoughtworks", "role": "Software engineer, backend & security", "year": "’17" }
+  {
+    "name": "Entain",
+    "title": "Senior Product Manager",
+    "years": "2024 – Present",
+    "yearsShort": "’24–now",
+    "highlights": [
+      "Onboarding & activation for sportingbet: registration completion 29% → 44%",
+      "Post-registration deposits 50% → 82%, a 4–5% contribution to the 2025 revenue target"
+    ]
+  },
+  {
+    "name": "amberstudent",
+    "title": "Product Manager",
+    "years": "2023 – 2024",
+    "yearsShort": "’23–’24",
+    "highlights": [
+      "Launched the consumer app from zero, 10,000+ downloads in three months",
+      "Built growth loops across group bookings, referrals and search"
+    ]
+  },
+  {
+    "name": "indiagold",
+    "title": "Product Manager",
+    "years": "2021 – 2023",
+    "yearsShort": "’21–’23",
+    "highlights": [
+      "Cut fraud incidents 67% on the Digital Gold platform",
+      "Doubled inside-sales efficiency with a redesigned lead funnel"
+    ]
+  },
+  {
+    "name": "Medly Pharmacy",
+    "title": "Associate Product Manager",
+    "years": "2020 – 2021",
+    "yearsShort": "’20–’21",
+    "highlights": [
+      "Built user management and role-based access for Tango, a SaaS platform for US hospitals",
+      "Cut support resolution and first-response times by two days"
+    ]
+  },
+  {
+    "name": "Thoughtworks",
+    "title": "Software Engineer",
+    "years": "2017 – 2020",
+    "yearsShort": "’17–’20",
+    "highlights": [
+      "Cut account takeovers 75% with a custom rate-limiting algorithm",
+      "Built and ran backend services in production, including on-call"
+    ]
+  }
 ]

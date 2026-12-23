@@ -2,6 +2,10 @@
 layout: base.njk
 permalink: /
 ---
+{%- set chevron -%}
+<svg class="chevron" width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 2.5 8 6l-3.5 3.5"/></svg>
+{%- endset -%}
+
 <header class="site-header">
   <div>
     <h1>{{ site.title }}</h1>
@@ -11,42 +15,59 @@ permalink: /
 </header>
 
 <section class="intro">
-  <p>I'm a product manager who works on the first few minutes of a product: the moment someone decides whether it's worth their time.</p>
-  <p>At Entain I own onboarding and activation for regulated markets across the Americas and Southern Europe, where every step has to balance conversion, compliance and fraud risk. Before product, I spent three years as an engineer at Thoughtworks, so I still read the code.</p>
-  <p>I write here about what I notice: product decisions, the reasoning behind them, and the ones that didn't work.</p>
+  <p>I'm a product manager who loves consumer problems, the kind where the hard part is understanding people rather than building features.</p>
+  <p>I'm curious by default and I like problems of every shape and size, so I keep choosing ones I haven't solved before. I think metric first, then work back to the fix, and I'd rather build what's missing myself than wait for it.</p>
+  <p>I'm easy to work with, I like people who think out loud, and I love what I do. Here I write about what I notice and how I think it through.</p>
 </section>
 
-<section class="list" aria-labelledby="writing">
+<section class="section" aria-labelledby="writing">
   <h2 id="writing">Writing</h2>
   {%- if collections.posts.length %}
-  <ul>
+  <ul class="rows">
     {%- for post in collections.posts %}
     <li>
       <a href="{{ post.url }}" class="row">
-        <span class="row-main">
-          <span class="row-title">{{ post.data.title }}</span>
-          {%- if post.data.summary %}<span class="row-sub">{{ post.data.summary }}</span>{% endif %}
-        </span>
+        {%- set name = post.data.title %}{% set sub = post.data.summary %}{% set chev = "" %}{% include "row-label.njk" %}
         <time class="row-year" datetime="{{ post.date | isoDate }}">{{ post.date | shortYear }}</time>
       </a>
     </li>
     {%- endfor %}
   </ul>
   {%- else %}
-  <p class="muted">First essay coming soon.</p>
+  <p class="muted section-empty">First essay coming soon.</p>
   {%- endif %}
 </section>
 
-<section class="list" aria-labelledby="work">
+<section class="section" aria-labelledby="work">
   <h2 id="work">Work</h2>
-  <ul>
+  <ul class="rows">
     {%- for job in work %}
+    <li>
+      <details class="expand">
+        <summary class="row">
+          <span class="row-lead">
+            {%- set name = job.name %}{% set sub = job.title %}{% set chev = chevron %}{% include "row-label.njk" %}
+          </span>
+          <span class="row-year"><span class="yr-long">{{ job.years }}</span><span class="yr-short" aria-hidden="true">{{ job.yearsShort }}</span></span>
+        </summary>
+        <ul class="tree">
+          {%- for h in job.highlights %}
+          <li><span class="tree-glyph" aria-hidden="true">└</span><span>{{ h }}</span></li>
+          {%- endfor %}
+        </ul>
+      </details>
+    </li>
+    {%- endfor %}
+  </ul>
+</section>
+
+<section class="section" aria-labelledby="education">
+  <h2 id="education">Education</h2>
+  <ul class="rows">
+    {%- for school in education %}
     <li class="row">
-      <span class="row-main">
-        <span class="row-title">{{ job.name }}</span>
-        <span class="row-sub">{{ job.role }}</span>
-      </span>
-      <span class="row-year">{{ job.year }}</span>
+      {%- set name = school.name %}{% set sub = school.title %}{% set chev = "" %}{% include "row-label.njk" %}
+      <span class="row-year"><span class="yr-long">{{ school.years }}</span><span class="yr-short" aria-hidden="true">{{ school.yearsShort }}</span></span>
     </li>
     {%- endfor %}
   </ul>

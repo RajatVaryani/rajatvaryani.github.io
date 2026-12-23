@@ -26,7 +26,7 @@ draft: true   # remove to publish
 ## Editing
 
 - Intro: `index.njk`
-- Work rows: `_data/work.json`
+- Work rows and highlights: `_data/work.json`; education: `_data/education.json`
 - Site URL, email, LinkedIn, resume: `_data/site.js`
 - Styles: `style.css`
 
