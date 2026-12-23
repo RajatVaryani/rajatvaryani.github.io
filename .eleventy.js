@@ -6,6 +6,7 @@ module.exports = function (eleventyConfig) {
   eleventyConfig.addPassthroughCopy("*.pdf");
   eleventyConfig.ignores.add("README.md");
   eleventyConfig.ignores.add(".impeccable.md");
+  eleventyConfig.ignores.add("social/**");
 
   const isProduction = process.env.ELEVENTY_RUN_MODE === "build";
 
