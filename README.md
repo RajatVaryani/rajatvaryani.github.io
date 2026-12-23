@@ -29,6 +29,7 @@ draft: true   # remove to publish
 - Work rows and highlights: `_data/work.json`; education: `_data/education.json`
 - Site URL, email, LinkedIn, resume: `_data/site.js`
 - Styles: `style.css`
+- Link-preview images: generated per post into `/og/<slug>.png` at build time by `_lib/og.js`
 
 ## Deploy
 
