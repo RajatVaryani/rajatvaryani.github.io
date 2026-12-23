@@ -1,26 +1,35 @@
 # Rajat Varyani
 
-Personal website with blog.
+Minimal, writing-first personal site. Eleventy, deployed to GitHub Pages via Actions.
 
 ## Development
 
 ```bash
-npm run serve  # Start dev server with live reload
-npm run build  # Build to _site/
+npm ci
+npm run serve   # dev server with live reload; drafts visible
+npm run build   # production build to _site/; drafts excluded
 ```
 
-## Writing Posts
+## Writing a post
 
-Create markdown files in `posts/`:
+Add `posts/<slug>.md`. It publishes at `/posts/<slug>/`.
 
 ```markdown
 ---
-layout: post.html
-title: Your Post Title
+title: The post title
+summary: The argument in one line. Shown on the homepage and in link previews.
 date: 2026-03-08
+draft: true   # remove to publish
 ---
-
-Your content here in markdown.
 ```
 
-Posts automatically appear on `/blog.html`.
+## Editing
+
+- Intro: `index.njk`
+- Work rows: `_data/work.json`
+- Site URL, email, LinkedIn, resume: `_data/site.js`
+- Styles: `style.css`
+
+## Deploy
+
+Push to `main`. Requires repo Settings → Pages → Source set to **GitHub Actions**.

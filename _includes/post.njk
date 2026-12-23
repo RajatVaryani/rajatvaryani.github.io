@@ -1,0 +1,20 @@
+---
+layout: base.njk
+---
+<nav class="back"><a href="/">← {{ site.title }}</a></nav>
+
+<article class="post">
+  <header class="post-header">
+    <h1>{{ title }}</h1>
+    <p class="muted">
+      <time datetime="{{ page.date | isoDate }}">{{ page.date | readableDate }}</time>
+      · {{ content | readingTime }}
+    </p>
+  </header>
+
+  <div class="prose">
+    {{ content | safe }}
+  </div>
+</article>
+
+<nav class="back back-end"><a href="/">← More writing</a></nav>

@@ -1,0 +1,53 @@
+---
+layout: base.njk
+permalink: /
+---
+<header class="site-header">
+  <div>
+    <h1>{{ site.title }}</h1>
+    <p class="muted">Updated <time datetime="{{ site.updated | isoDate }}">{{ site.updated | readableDate }}</time></p>
+  </div>
+  {% include "icons.njk" %}
+</header>
+
+<section class="intro">
+  <p>I'm a product manager who works on the first few minutes of a product: the moment someone decides whether it's worth their time.</p>
+  <p>At Entain I own onboarding and activation for regulated markets across the Americas and Southern Europe, where every step has to balance conversion, compliance and fraud risk. Before product, I spent three years as an engineer at Thoughtworks, so I still read the code.</p>
+  <p>I write here about what I notice: product decisions, the reasoning behind them, and the ones that didn't work.</p>
+</section>
+
+<section class="list" aria-labelledby="writing">
+  <h2 id="writing">Writing</h2>
+  {%- if collections.posts.length %}
+  <ul>
+    {%- for post in collections.posts %}
+    <li>
+      <a href="{{ post.url }}" class="row">
+        <span class="row-main">
+          <span class="row-title">{{ post.data.title }}</span>
+          {%- if post.data.summary %}<span class="row-sub">{{ post.data.summary }}</span>{% endif %}
+        </span>
+        <time class="row-year" datetime="{{ post.date | isoDate }}">{{ post.date | shortYear }}</time>
+      </a>
+    </li>
+    {%- endfor %}
+  </ul>
+  {%- else %}
+  <p class="muted">First essay coming soon.</p>
+  {%- endif %}
+</section>
+
+<section class="list" aria-labelledby="work">
+  <h2 id="work">Work</h2>
+  <ul>
+    {%- for job in work %}
+    <li class="row">
+      <span class="row-main">
+        <span class="row-title">{{ job.name }}</span>
+        <span class="row-sub">{{ job.role }}</span>
+      </span>
+      <span class="row-year">{{ job.year }}</span>
+    </li>
+    {%- endfor %}
+  </ul>
+</section>

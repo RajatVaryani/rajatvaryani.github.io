@@ -1,0 +1,50 @@
+{%- set pageTitle = (title + " — " + site.title) if title else site.title -%}
+{%- set pageDescription = summary or site.description -%}
+{%- set canonical = page.url | absoluteUrl(site.url) -%}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{ pageTitle }}</title>
+  <meta name="description" content="{{ pageDescription }}">
+  <link rel="canonical" href="{{ canonical }}">
+  <meta name="theme-color" content="#0e0e0e">
+
+  <meta property="og:type" content="{{ 'article' if title else 'website' }}">
+  <meta property="og:title" content="{{ title or site.title }}">
+  <meta property="og:description" content="{{ pageDescription }}">
+  <meta property="og:url" content="{{ canonical }}">
+  <meta property="og:site_name" content="{{ site.title }}">
+  <meta name="twitter:card" content="summary">
+
+  <script>
+    // Dark by default; a saved choice from the toggle overrides it.
+    (function () {
+      var t = "dark";
+      try { if (localStorage.getItem("theme") === "light") t = "light"; } catch (e) {}
+      document.documentElement.dataset.theme = t;
+      if (t === "light") document.querySelector('meta[name="theme-color"]').content = "#fcfcfb";
+    })();
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400..600&display=swap" rel="stylesheet">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="alternate" type="application/atom+xml" href="/feed.xml" title="{{ site.title }}">
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <a href="#main" class="skip-link">Skip to content</a>
+  <main id="main" class="wrap">
+    {{ content | safe }}
+  </main>
+  <footer class="wrap footer">
+    <a href="{{ site.resume }}">Resume</a>
+    <a href="/feed.xml">RSS</a>
+    <a href="mailto:{{ site.email }}">Email</a>
+  </footer>
+  <script src="/theme.js" defer></script>
+  <script data-goatcounter="https://rajatvaryani.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+</body>
+</html>
